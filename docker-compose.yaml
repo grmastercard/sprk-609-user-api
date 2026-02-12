@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - LOG_LEVEL=info
+    # Uncomment for local development with hot reload:
+    # volumes:
+    #   - .:/app
+    #   - /app/node_modules
+    # command: npm run dev
+    restart: unless-stopped
